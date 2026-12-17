@@ -1,0 +1,283 @@
+{
+  "name": "generate_test_cases",
+  "description": "Gera 8 casos de CPF ou 10 de CNPJ. Copie base_profile e altere apenas o campo indicado. Compare a validação local com expected e registre o valor submetido. Reinicie o formulário entre os casos.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "field": {
+        "type": "string",
+        "enum": ["cpf", "cnpj"]
+      },
+      "uf": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Sigla da UF para selecionar a capital."
+      },
+      "city": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Capital brasileira, com ou sem acentos."
+      },
+      "policy": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "default": true
+          },
+          "input_format": {
+            "type": "string",
+            "enum": ["raw_or_masked", "raw", "masked"],
+            "default": "raw_or_masked"
+          },
+          "cnpj_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["numeric", "alphanumeric"]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "reject_repeated_digits": {"type": "boolean", "const": true}
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "include": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "cpf.raw",
+            "cpf.masked",
+            "cpf.empty",
+            "cpf.short",
+            "cpf.long",
+            "cpf.bad_character",
+            "cpf.bad_checksum",
+            "cpf.repeated",
+            "cnpj.numeric_raw",
+            "cnpj.numeric_masked",
+            "cnpj.alpha_raw",
+            "cnpj.alpha_masked",
+            "cnpj.empty",
+            "cnpj.short",
+            "cnpj.long",
+            "cnpj.bad_character",
+            "cnpj.bad_checksum",
+            "cnpj.repeated"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    "required": ["field"],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "field": {
+          "const": "cpf"
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "policy": {
+          "not": {
+            "required": ["cnpj_types"]
+          }
+        }
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "base_profile": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "cpf": {"type": "string", "pattern": "^[0-9]{11}$"},
+              "rg": {"type": "string", "minLength": 1},
+              "email": {"type": "string", "pattern": "^[a-z0-9.]+@example[.]com$"},
+              "birth_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4})$"},
+              "sex": {"type": "string", "minLength": 1},
+              "zodiac_sign": {"type": "string", "minLength": 1},
+              "mobile": {"type": "string", "pattern": "^[0-9]{2}9[0-9]{8}$"},
+              "phone": {"type": "string", "pattern": "^([0-9]{10}|[(][0-9]{2}[)] [0-9]{4}-[0-9]{4})$"},
+              "mother_name": {"type": "string", "minLength": 1},
+              "father_name": {"type": "string", "minLength": 1},
+              "postal_code": {"type": "string", "pattern": "^[0-9]{5}-?[0-9]{3}$"},
+              "street": {"type": "string", "minLength": 1},
+              "number": {"type": "string", "minLength": 1},
+              "complement": {"type": "string", "minLength": 1},
+              "neighborhood": {"type": "string", "minLength": 1},
+              "city": {"type": "string", "minLength": 1},
+              "uf": {"type": "string", "pattern": "^[A-Z]{2}$"}
+            },
+            "required": [
+              "name",
+              "cpf",
+              "rg",
+              "email",
+              "birth_date",
+              "sex",
+              "zodiac_sign",
+              "mobile",
+              "phone",
+              "mother_name",
+              "father_name",
+              "postal_code",
+              "street",
+              "number",
+              "complement",
+              "neighborhood",
+              "city",
+              "uf"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "company_name": {"type": "string", "minLength": 1},
+              "cnpj": {"type": "string", "pattern": "^[A-Z0-9]{12}[0-9]{2}$"},
+              "state_registration": {"type": "string", "minLength": 1},
+              "opening_date": {"type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4})$"},
+              "phone": {"type": "string", "pattern": "^[0-9]{2}[2-5][0-9]{7}$"},
+              "website": {"type": "string", "minLength": 1},
+              "email": {"type": "string", "pattern": "^[a-z0-9.]+@example[.]com$"},
+              "postal_code": {"type": "string", "pattern": "^[0-9]{5}-?[0-9]{3}$"},
+              "street": {"type": "string", "minLength": 1},
+              "number": {"type": "string", "minLength": 1},
+              "complement": {"type": "string", "minLength": 1},
+              "neighborhood": {"type": "string", "minLength": 1},
+              "city": {"type": "string", "minLength": 1},
+              "uf": {"type": "string", "pattern": "^[A-Z]{2}$"}
+            },
+            "required": [
+              "company_name",
+              "cnpj",
+              "state_registration",
+              "opening_date",
+              "phone",
+              "website",
+              "email",
+              "postal_code",
+              "street",
+              "number",
+              "complement",
+              "neighborhood",
+              "city",
+              "uf"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "field": {
+        "type": "string",
+        "enum": ["cpf", "cnpj"]
+      },
+      "policy": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "default": true
+          },
+          "input_format": {
+            "type": "string",
+            "enum": ["raw_or_masked", "raw", "masked"],
+            "default": "raw_or_masked"
+          },
+          "cnpj_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["numeric", "alphanumeric"]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "reject_repeated_digits": {"type": "boolean", "const": true}
+        },
+        "required": ["required", "input_format", "reject_repeated_digits"],
+        "additionalProperties": false
+      },
+      "cases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "cpf.raw",
+                "cpf.masked",
+                "cpf.empty",
+                "cpf.short",
+                "cpf.long",
+                "cpf.bad_character",
+                "cpf.bad_checksum",
+                "cpf.repeated",
+                "cnpj.numeric_raw",
+                "cnpj.numeric_masked",
+                "cnpj.alpha_raw",
+                "cnpj.alpha_masked",
+                "cnpj.empty",
+                "cnpj.short",
+                "cnpj.long",
+                "cnpj.bad_character",
+                "cnpj.bad_checksum",
+                "cnpj.repeated"
+              ]
+            },
+            "value": {"type": "string"},
+            "expected": {
+              "type": "string",
+              "enum": ["accept", "reject"]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "valid",
+                "required",
+                "optional_empty",
+                "wrong_length",
+                "invalid_character",
+                "invalid_checksum",
+                "repeated_digits",
+                "malformed_mask",
+                "type_not_allowed",
+                "format_not_allowed"
+              ]
+            }
+          },
+          "required": ["id", "value", "expected", "reason"],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "generator_version": {"type": "string", "const": "v1"},
+      "synthetic": {"type": "boolean", "const": true}
+    },
+    "required": ["base_profile", "field", "policy", "cases", "seed", "generator_version", "synthetic"],
+    "additionalProperties": false
+  }
+}

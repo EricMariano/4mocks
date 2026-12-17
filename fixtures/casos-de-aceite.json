@@ -1,0 +1,40 @@
+{
+  "contract_version": "0.1",
+  "purpose": "Vetores fixos para testar as regras de documento nas duas implementações. Não são cadastros nem resultados vinculados a uma seed.",
+  "policy": {
+    "required": true,
+    "input_format": "raw_or_masked",
+    "cnpj_types": ["numeric", "alphanumeric"],
+    "reject_repeated_digits": true
+  },
+  "suites": [
+    {
+      "field": "cpf",
+      "cases": [
+        {"id":"cpf.raw","value":"04271698369","expected":"accept","reason":"valid"},
+        {"id":"cpf.masked","value":"042.716.983-69","expected":"accept","reason":"valid"},
+        {"id":"cpf.empty","value":"","expected":"reject","reason":"required"},
+        {"id":"cpf.short","value":"0427169836","expected":"reject","reason":"wrong_length"},
+        {"id":"cpf.long","value":"042716983690","expected":"reject","reason":"wrong_length"},
+        {"id":"cpf.bad_character","value":"04271X98369","expected":"reject","reason":"invalid_character"},
+        {"id":"cpf.bad_checksum","value":"04271698360","expected":"reject","reason":"invalid_checksum"},
+        {"id":"cpf.repeated","value":"00000000000","expected":"reject","reason":"repeated_digits"}
+      ]
+    },
+    {
+      "field": "cnpj",
+      "cases": [
+        {"id":"cnpj.numeric_raw","value":"05783946000195","expected":"accept","reason":"valid"},
+        {"id":"cnpj.numeric_masked","value":"05.783.946/0001-95","expected":"accept","reason":"valid"},
+        {"id":"cnpj.alpha_raw","value":"12ABC34501DE35","expected":"accept","reason":"valid"},
+        {"id":"cnpj.alpha_masked","value":"12.ABC.345/01DE-35","expected":"accept","reason":"valid"},
+        {"id":"cnpj.empty","value":"","expected":"reject","reason":"required"},
+        {"id":"cnpj.short","value":"0578394600019","expected":"reject","reason":"wrong_length"},
+        {"id":"cnpj.long","value":"057839460001950","expected":"reject","reason":"wrong_length"},
+        {"id":"cnpj.bad_character","value":"12ABC34501DE3X","expected":"reject","reason":"invalid_character"},
+        {"id":"cnpj.bad_checksum","value":"12ABC34501DE36","expected":"reject","reason":"invalid_checksum"},
+        {"id":"cnpj.repeated","value":"00000000000000","expected":"reject","reason":"repeated_digits"}
+      ]
+    }
+  ]
+}

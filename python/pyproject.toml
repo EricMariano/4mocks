@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "4mocks"
+version = "0.1.0"
+description = "Dados brasileiros para testes e agentes de IA"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0"]
+
+[project.scripts]
+4mocks-mcp = "fourmocks.server:main"
+
+[tool.setuptools.package-data]
+fourmocks = ["*.json"]

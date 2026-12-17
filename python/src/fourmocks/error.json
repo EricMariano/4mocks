@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN_TOOL",
+        "INVALID_ARGUMENT",
+        "LOCATION_MISMATCH",
+        "UNSUPPORTED_CITY",
+        "UNSUPPORTED_UF",
+        "UNKNOWN_CASE"
+      ]
+    },
+    "field": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "code",
+    "field",
+    "message"
+  ],
+  "additionalProperties": false
+}

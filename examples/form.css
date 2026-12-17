@@ -1,0 +1,68 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #192d29; --accent: #00674f; --lime: #caff83; --line: #d5dcd4; --gray: #56655f;
+  font: 16px/1.45 "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink); background: #f5f6f0;
+}
+body, p, h1, h2 { margin: 0 }
+.wrap { width: min(1020px, 91%); margin: auto }
+header { background: var(--ink); color: white }
+.back { color: var(--lime); text-decoration: none; font-size: 14px }
+summary { cursor: pointer; font-size: 14px; font-weight: 600 }
+#extra label { margin-top: 12px }
+.bar, .brand, .env, .title, .heading, .actions, footer, .list button {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.bar { height: 66px }
+.brand { font-size: 24px; letter-spacing: -1.4px; font-weight: 750 }
+.brand svg { width: 31px; color: var(--lime); margin-right: 1px }
+.env, .eyebrow, .seed, .list button, footer { font: 12px/1.4 "SFMono-Regular", Consolas, monospace }
+.env { color: #e1eadc; gap: 10px }
+.env i { width: 8px; height: 8px; border-radius: 100%; background: var(--lime) }
+.title { margin: 42px 0 26px; align-items: flex-end; flex-wrap: wrap; gap: 20px }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 700 }
+h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 600; letter-spacing: -.055em; line-height: 1.18; margin-top: 6px }
+h2 { font-size: 23px; font-weight: 600; letter-spacing: -.04em }
+.grid { display: grid; grid-template-columns: 1.3fr 1fr; align-items: start; gap: clamp(28px, 5vw, 68px) }
+form { padding: clamp(20px, 3vw, 32px); background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 #203b2b08 }
+label { display: block; font-size: 13px; font-weight: 600; min-width: 0 }
+input, button, select { font: inherit; border: 0; color: inherit }
+input, select { margin-top: 6px; width: 100%; border: 1px solid #cbd4cd; background: white; border-radius: 7px; padding: 11px 12px; font-size: 15px; font-weight: 450 }
+select { min-width: 186px; cursor: pointer }
+#document { font-family: "SFMono-Regular", Consolas, monospace; letter-spacing: .04em }
+form > label, .row { margin: 18px 0 }
+.row, .tabs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px }
+.location { grid-template-columns: 1fr 85px }
+button { cursor: pointer; background: transparent; font-size: 14px; font-weight: 600; border-radius: 7px; padding: 12px; transition: background .15s }
+button:disabled { opacity: .6; cursor: wait }
+button:hover { background: #edf3ea }
+:focus-visible { outline: 3px solid #379f7f; outline-offset: 2px }
+.tabs { background: #eef1eb; border-radius: 9px; padding: 4px; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px }
+.tabs button { padding: 10px 4px }
+.tabs [aria-pressed=true] { background: var(--ink); color: white }
+.actions { margin-top: 26px; gap: 12px }
+.primary { background: var(--accent); color: white; flex: 1 }
+.primary:hover { background: #024b3c }
+.primary span { margin-left: 10px; font-size: 18px }
+section { padding-top: 10px }
+.seed { color: var(--accent); border: 1px solid #acbfb2; padding: 4px 8px; border-radius: 5px }
+.hint { margin: 6px 0 17px; font-size: 14px; color: var(--gray) }
+.list { border-top: 1px solid var(--line) }
+.list button { width: 100%; padding: 12px 10px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 13px }
+.list button:hover { background: #e8eee4 }
+.list [aria-pressed=true] { background: #e0eedf; box-shadow: inset 3px 0 var(--accent); color: #064b39; font-weight: bold }
+.list span { color: var(--gray); font: 12px "Avenir Next", "Trebuchet MS", sans-serif }
+.run { border: 1px solid var(--ink); width: 100%; margin-top: 18px }
+.run:hover { background: var(--lime) }
+output:not(:empty) { display: block; padding: 13px; margin-top: 14px; font-size: 14px; background: #e0eedf; color: #064b39; border-radius: 7px; overflow-wrap: anywhere }
+output.warn:not(:empty) { background: #ffede2; color: #87310b }
+.list .bad { color: #a0350f; font-weight: 700 }
+.list .ok { color: var(--accent); font-weight: 700 }
+footer { color: var(--gray); flex-wrap: wrap; gap: 6px; margin: 36px 0 24px; border-top: 1px solid var(--line); padding-top: 16px }
+@media (max-width: 760px) {
+  .title { margin: 26px 0 20px }
+  .grid { grid-template-columns: 1fr }
+  .mode { width: 100% }
+  .row:not(.location) { grid-template-columns: 1fr }
+  .list button { padding-inline: 7px }
+}

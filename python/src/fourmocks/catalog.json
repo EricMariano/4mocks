@@ -1,0 +1,150 @@
+{
+  "capitals": [
+    {"uf": "AC", "city": "Rio Branco", "ddd": "68", "postal_prefix": "69900", "ie_mask": "##.###.###/###-##"},
+    {"uf": "AL", "city": "Maceió", "ddd": "82", "postal_prefix": "57000", "ie_mask": "########-#"},
+    {"uf": "AM", "city": "Manaus", "ddd": "92", "postal_prefix": "69000", "ie_mask": "##.###.###-#"},
+    {"uf": "AP", "city": "Macapá", "ddd": "96", "postal_prefix": "68900", "ie_mask": "#########"},
+    {"uf": "BA", "city": "Salvador", "ddd": "71", "postal_prefix": "40000", "ie_mask": "######-##"},
+    {"uf": "CE", "city": "Fortaleza", "ddd": "85", "postal_prefix": "60000", "ie_mask": "########-#"},
+    {"uf": "DF", "city": "Brasília", "ddd": "61", "postal_prefix": "70000", "ie_mask": "##.###.###/###-##"},
+    {"uf": "ES", "city": "Vitória", "ddd": "27", "postal_prefix": "29000", "ie_mask": "########-#"},
+    {"uf": "GO", "city": "Goiânia", "ddd": "62", "postal_prefix": "74000", "ie_mask": "##.###.###-#"},
+    {"uf": "MA", "city": "São Luís", "ddd": "98", "postal_prefix": "65000", "ie_mask": "#########"},
+    {"uf": "MG", "city": "Belo Horizonte", "ddd": "31", "postal_prefix": "30100", "ie_mask": "###.###.###/####"},
+    {"uf": "MS", "city": "Campo Grande", "ddd": "67", "postal_prefix": "79000", "ie_mask": "########-#"},
+    {"uf": "MT", "city": "Cuiabá", "ddd": "65", "postal_prefix": "78000", "ie_mask": "##########-#"},
+    {"uf": "PA", "city": "Belém", "ddd": "91", "postal_prefix": "66000", "ie_mask": "##-######-#"},
+    {"uf": "PB", "city": "João Pessoa", "ddd": "83", "postal_prefix": "58000", "ie_mask": "########-#"},
+    {"uf": "PE", "city": "Recife", "ddd": "81", "postal_prefix": "50000", "ie_mask": "#######-##"},
+    {"uf": "PI", "city": "Teresina", "ddd": "86", "postal_prefix": "64000", "ie_mask": "########-#"},
+    {"uf": "PR", "city": "Curitiba", "ddd": "41", "postal_prefix": "80000", "ie_mask": "###.#####-##"},
+    {"uf": "RJ", "city": "Rio de Janeiro", "ddd": "21", "postal_prefix": "20000", "ie_mask": "##.###.##-#"},
+    {"uf": "RN", "city": "Natal", "ddd": "84", "postal_prefix": "59000", "ie_mask": "##.###.###-#"},
+    {"uf": "RO", "city": "Porto Velho", "ddd": "69", "postal_prefix": "76800", "ie_mask": "#############-#"},
+    {"uf": "RR", "city": "Boa Vista", "ddd": "95", "postal_prefix": "69300", "ie_mask": "########-#"},
+    {"uf": "RS", "city": "Porto Alegre", "ddd": "51", "postal_prefix": "90000", "ie_mask": "###/#######"},
+    {"uf": "SC", "city": "Florianópolis", "ddd": "48", "postal_prefix": "88000", "ie_mask": "###.###.###"},
+    {"uf": "SE", "city": "Aracaju", "ddd": "79", "postal_prefix": "49000", "ie_mask": "########-#"},
+    {"uf": "SP", "city": "São Paulo", "ddd": "11", "postal_prefix": "01000", "ie_mask": "###.###.###.###"},
+    {"uf": "TO", "city": "Palmas", "ddd": "63", "postal_prefix": "77000", "ie_mask": "###########"}
+  ],
+  "first_names": [
+    {"name": "Ana Luísa", "sex": "Feminino"},
+    {"name": "Caio", "sex": "Masculino"},
+    {"name": "Marina", "sex": "Feminino"},
+    {"name": "José Henrique", "sex": "Masculino"},
+    {"name": "Cecília", "sex": "Feminino"},
+    {"name": "João Pedro", "sex": "Masculino"},
+    {"name": "Lúcia", "sex": "Feminino"},
+    {"name": "Ravi", "sex": "Masculino"},
+    {"name": "Patrícia", "sex": "Feminino"},
+    {"name": "André", "sex": "Masculino"},
+    {"name": "Maria Clara", "sex": "Feminino"},
+    {"name": "Luís Felipe", "sex": "Masculino"}
+  ],
+  "last_names": [
+    "Barbosa",
+    "Costa",
+    "Dantas",
+    "Gonçalves",
+    "Lima",
+    "Mendonça",
+    "Oliveira",
+    "Queiroz",
+    "Ribeiro",
+    "Sá",
+    "Silva",
+    "Vieira"
+  ],
+  "companies": [
+    "Ateliê Ipê de Papel Ltda.",
+    "Brisa de Tinta Comércio Ltda.",
+    "Café Nuvem de Barro Ltda.",
+    "Dois Sóis Oficina Ltda.",
+    "Estúdio Clarão do Norte Ltda.",
+    "Fio de Mandacaru Serviços Ltda.",
+    "Gráfica Vela de Caju Ltda.",
+    "Horizonte de Linho Projetos Ltda."
+  ],
+  "streets": [
+    "Rua das Ondas de Papel",
+    "Alameda Sabiá de Vidro",
+    "Travessa Caju do Sol",
+    "Avenida Lagoa de Tinta",
+    "Rua das Pontes de Lua"
+  ],
+  "neighborhoods": [
+    "Jardim das Conchas",
+    "Vila das Cores",
+    "Parque do Ipê Azul",
+    "Bosque do Girassol"
+  ],
+  "complements": [
+    "Casa 2",
+    "Apto. 204",
+    "Bloco B",
+    "Sala 105",
+    "Fundos"
+  ],
+  "zodiac": [
+    "Capricórnio",
+    "Aquário",
+    "Peixes",
+    "Áries",
+    "Touro",
+    "Gêmeos",
+    "Câncer",
+    "Leão",
+    "Virgem",
+    "Libra",
+    "Escorpião",
+    "Sagitário"
+  ],
+  "zodiac_start": [
+    20,
+    19,
+    21,
+    20,
+    21,
+    21,
+    23,
+    23,
+    23,
+    23,
+    22,
+    22
+  ],
+  "vehicles": [
+    {"type": "Carro", "brand": "Fiat", "model": "Argo", "fuel": "Flex"},
+    {"type": "Carro", "brand": "Volkswagen", "model": "Polo", "fuel": "Flex"},
+    {"type": "Moto", "brand": "Honda", "model": "CG 160 Fan", "fuel": "Flex"},
+    {"type": "Carro", "brand": "Hyundai", "model": "HB20", "fuel": "Flex"},
+    {"type": "Moto", "brand": "Yamaha", "model": "Fazer FZ25", "fuel": "Flex"},
+    {"type": "Carro", "brand": "Toyota", "model": "Hilux", "fuel": "Diesel"}
+  ],
+  "colors": [
+    "Prata",
+    "Azul",
+    "Preto",
+    "Vermelho",
+    "Branco",
+    "Cinza"
+  ],
+  "test_cards": [
+    {"number": "4242424242424242", "brand": "Visa"},
+    {"number": "5555555555554444", "brand": "Mastercard"}
+  ],
+  "clients": [
+    {"browser": "Firefox", "os": "Linux", "device": "Notebook"},
+    {"browser": "Safari", "os": "iOS", "device": "iPhone"},
+    {"browser": "Chrome", "os": "Android", "device": "Pixel"},
+    {"browser": "Edge", "os": "Windows", "device": "Desktop"}
+  ],
+  "timezones": [
+    "America/Maceio",
+    "America/Sao_Paulo",
+    "America/Recife",
+    "America/Manaus",
+    "America/Rio_Branco"
+  ]
+}

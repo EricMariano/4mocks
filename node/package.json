@@ -1,0 +1,23 @@
+{
+  "name": "4mocks",
+  "version": "0.1.0",
+  "description": "Dados brasileiros para testes e agentes de IA",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "exports": {
+    ".": {"types": "./dist/index.d.ts", "default": "./dist/index.js"}
+  },
+  "bin": {"4mocks-mcp": "./dist/server.js"},
+  "files": ["dist"],
+  "scripts": {
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "build": "tsc -p tsconfig.json && node scripts/copy-contract.mjs",
+    "prepack": "npm run build",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {"@modelcontextprotocol/sdk": "1.32.2"},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3"
+  }
+}

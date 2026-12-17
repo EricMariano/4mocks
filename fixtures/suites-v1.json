@@ -1,0 +1,530 @@
+{
+  "0": {
+    "cpf": {
+      "seed": 0,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cpf",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000457",
+        "street": "Rua das Ondas de Papel",
+        "number": "533",
+        "complement": "Bloco B",
+        "neighborhood": "Parque do Ipê Azul",
+        "email": "person.0@example.com",
+        "phone": "8236963621",
+        "name": "José Henrique Oliveira",
+        "sex": "Masculino",
+        "cpf": "02799135676",
+        "rg": "814268826",
+        "birth_date": "1992-12-11",
+        "zodiac_sign": "Sagitário",
+        "mother_name": "Cecília Oliveira",
+        "father_name": "João Pedro Oliveira",
+        "mobile": "82907715972"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true
+      },
+      "cases": [
+        {
+          "id": "cpf.raw",
+          "value": "02799135676",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.masked",
+          "value": "027.991.356-76",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cpf.short",
+          "value": "0279913567",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.long",
+          "value": "027991356760",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.bad_character",
+          "value": "02799X35676",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cpf.bad_checksum",
+          "value": "02799135677",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cpf.repeated",
+          "value": "00000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    },
+    "cnpj": {
+      "seed": 0,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cnpj",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000457",
+        "street": "Rua das Ondas de Papel",
+        "number": "533",
+        "complement": "Bloco B",
+        "neighborhood": "Parque do Ipê Azul",
+        "email": "company.0@example.com",
+        "phone": "8236963621",
+        "company_name": "Horizonte de Linho Projetos Ltda.",
+        "cnpj": "47507469423060",
+        "state_registration": "082584489",
+        "opening_date": "2018-11-24",
+        "website": "https://empresa-0.example.com"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true,
+        "cnpj_types": [
+          "numeric",
+          "alphanumeric"
+        ]
+      },
+      "cases": [
+        {
+          "id": "cnpj.numeric_raw",
+          "value": "47507469423060",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.numeric_masked",
+          "value": "47.507.469/4230-60",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_raw",
+          "value": "MXWTHPTD03E146",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_masked",
+          "value": "MX.WTH.PTD/03E1-46",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cnpj.short",
+          "value": "4750746942306",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.long",
+          "value": "475074694230600",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.bad_character",
+          "value": "MXWTHPTD03E14X",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cnpj.bad_checksum",
+          "value": "MXWTHPTD03E147",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cnpj.repeated",
+          "value": "00000000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    }
+  },
+  "42": {
+    "cpf": {
+      "seed": 42,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cpf",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000371",
+        "street": "Avenida Lagoa de Tinta",
+        "number": "117",
+        "complement": "Bloco B",
+        "neighborhood": "Vila das Cores",
+        "email": "person.42@example.com",
+        "phone": "8234010515",
+        "name": "José Henrique Queiroz",
+        "sex": "Masculino",
+        "cpf": "77249752219",
+        "rg": "718155384",
+        "birth_date": "1975-06-18",
+        "zodiac_sign": "Gêmeos",
+        "mother_name": "Lúcia Queiroz",
+        "father_name": "Luís Felipe Queiroz",
+        "mobile": "82919876232"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true
+      },
+      "cases": [
+        {
+          "id": "cpf.raw",
+          "value": "77249752219",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.masked",
+          "value": "772.497.522-19",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cpf.short",
+          "value": "7724975221",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.long",
+          "value": "772497522190",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.bad_character",
+          "value": "77249X52219",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cpf.bad_checksum",
+          "value": "77249752210",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cpf.repeated",
+          "value": "00000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    },
+    "cnpj": {
+      "seed": 42,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cnpj",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000371",
+        "street": "Avenida Lagoa de Tinta",
+        "number": "117",
+        "complement": "Bloco B",
+        "neighborhood": "Vila das Cores",
+        "email": "company.42@example.com",
+        "phone": "8234010515",
+        "company_name": "Café Nuvem de Barro Ltda.",
+        "cnpj": "30782871888524",
+        "state_registration": "084236223",
+        "opening_date": "2003-09-06",
+        "website": "https://empresa-42.example.com"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true,
+        "cnpj_types": [
+          "numeric",
+          "alphanumeric"
+        ]
+      },
+      "cases": [
+        {
+          "id": "cnpj.numeric_raw",
+          "value": "30782871888524",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.numeric_masked",
+          "value": "30.782.871/8885-24",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_raw",
+          "value": "C8TT2X4VMHR262",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_masked",
+          "value": "C8.TT2.X4V/MHR2-62",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cnpj.short",
+          "value": "3078287188852",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.long",
+          "value": "307828718885240",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.bad_character",
+          "value": "C8TT2X4VMHR26X",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cnpj.bad_checksum",
+          "value": "C8TT2X4VMHR263",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cnpj.repeated",
+          "value": "00000000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    }
+  },
+  "4294967295": {
+    "cpf": {
+      "seed": 4294967295,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cpf",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000144",
+        "street": "Rua das Ondas de Papel",
+        "number": "363",
+        "complement": "Bloco B",
+        "neighborhood": "Bosque do Girassol",
+        "email": "person.4294967295@example.com",
+        "phone": "8235271022",
+        "name": "Ana Luísa Silva",
+        "sex": "Feminino",
+        "cpf": "01681606763",
+        "rg": "247233396",
+        "birth_date": "1998-12-07",
+        "zodiac_sign": "Sagitário",
+        "mother_name": "Marina Silva",
+        "father_name": "João Pedro Silva",
+        "mobile": "82977629843"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true
+      },
+      "cases": [
+        {
+          "id": "cpf.raw",
+          "value": "01681606763",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.masked",
+          "value": "016.816.067-63",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cpf.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cpf.short",
+          "value": "0168160676",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.long",
+          "value": "016816067630",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cpf.bad_character",
+          "value": "01681X06763",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cpf.bad_checksum",
+          "value": "01681606764",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cpf.repeated",
+          "value": "00000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    },
+    "cnpj": {
+      "seed": 4294967295,
+      "generator_version": "v1",
+      "synthetic": true,
+      "field": "cnpj",
+      "base_profile": {
+        "city": "Maceió",
+        "uf": "AL",
+        "postal_code": "57000144",
+        "street": "Rua das Ondas de Papel",
+        "number": "363",
+        "complement": "Bloco B",
+        "neighborhood": "Bosque do Girassol",
+        "email": "company.4294967295@example.com",
+        "phone": "8235271022",
+        "company_name": "Café Nuvem de Barro Ltda.",
+        "cnpj": "40364665156298",
+        "state_registration": "606743956",
+        "opening_date": "2019-02-28",
+        "website": "https://empresa-4294967295.example.com"
+      },
+      "policy": {
+        "required": true,
+        "input_format": "raw_or_masked",
+        "reject_repeated_digits": true,
+        "cnpj_types": [
+          "numeric",
+          "alphanumeric"
+        ]
+      },
+      "cases": [
+        {
+          "id": "cnpj.numeric_raw",
+          "value": "40364665156298",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.numeric_masked",
+          "value": "40.364.665/1562-98",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_raw",
+          "value": "I8APNWAQ861562",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.alpha_masked",
+          "value": "I8.APN.WAQ/8615-62",
+          "expected": "accept",
+          "reason": "valid"
+        },
+        {
+          "id": "cnpj.empty",
+          "value": "",
+          "expected": "reject",
+          "reason": "required"
+        },
+        {
+          "id": "cnpj.short",
+          "value": "4036466515629",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.long",
+          "value": "403646651562980",
+          "expected": "reject",
+          "reason": "wrong_length"
+        },
+        {
+          "id": "cnpj.bad_character",
+          "value": "I8APNWAQ86156X",
+          "expected": "reject",
+          "reason": "invalid_character"
+        },
+        {
+          "id": "cnpj.bad_checksum",
+          "value": "I8APNWAQ861563",
+          "expected": "reject",
+          "reason": "invalid_checksum"
+        },
+        {
+          "id": "cnpj.repeated",
+          "value": "00000000000000",
+          "expected": "reject",
+          "reason": "repeated_digits"
+        }
+      ]
+    }
+  }
+}

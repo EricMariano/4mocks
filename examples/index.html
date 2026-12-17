@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4Mocks · Laboratório de cadastro</title>
+  <link rel="stylesheet" href="/form.css">
+  <script src="/form.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M3 17 16 3h8v17h8v6h-8v7h-7v-7H3zm14 3v-9l-8 9z" fill="currentColor" fill-rule="evenodd"/>
+      <path d="M27 3h6v6h-6z" fill="currentColor"/></svg>Mocks</strong>
+    <a class="back" href="/">← Geradores</a>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <div><p class="eyebrow">Laboratório de validação</p><h1>Cadastro brasileiro</h1></div>
+      <label class="mode">Versão do formulário
+        <select id="mode"><option value="control">Controle</option><option value="fault">Falha no CPF</option></select>
+      </label>
+    </div>
+    <div class="grid">
+      <form id="form" autocomplete="off" novalidate>
+        <div class="tabs" role="group" aria-label="Tipo de cadastro">
+          <button type="button" data-field="cpf" aria-pressed="true">Pessoa física</button>
+          <button type="button" data-field="cnpj" aria-pressed="false">Pessoa jurídica</button>
+        </div>
+        <label><span id="name-label">Nome completo</span><input id="name" name="name"></label>
+        <label><span id="doc-label">CPF</span><input id="document" name="cpf" spellcheck="false"></label>
+        <div class="row">
+          <label>E-mail<input name="email" type="email"></label>
+          <label><span id="phone-label">Celular</span><input id="phone" name="mobile" type="tel"></label>
+        </div>
+        <div class="row location">
+          <label>Cidade<input name="city"></label>
+          <label>UF<input name="uf"></label>
+        </div>
+        <details><summary>Dados adicionais</summary><div id="extra"></div></details>
+        <div class="actions">
+          <button type="submit" class="primary">Validar cadastro <span>→</span></button>
+          <button type="button" id="reset">Reiniciar</button>
+        </div>
+        <output id="result" role="status"></output>
+      </form>
+      <section aria-labelledby="cases-title">
+        <div class="heading"><h2 id="cases-title">Casos de teste</h2><span class="seed">SEED 42</span></div>
+        <p class="hint">Selecione um caso para preencher o formulário.</p>
+        <div class="list" id="cases"></div>
+        <button id="run" class="run" type="button">Executar todos</button>
+        <output id="summary" role="status"></output>
+      </section>
+    </div>
+    <footer>Dados sintéticos · Maceió, AL · Gerador v1 <span>Sem armazenamento ou envio de mensagens</span></footer>
+  </main>
+</body>
+</html>

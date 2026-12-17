@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4Mocks · Geradores de dados sintéticos</title>
+  <link rel="stylesheet" href="/form.css">
+  <link rel="stylesheet" href="/generator.css">
+  <script src="/generator.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><svg viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M3 17 16 3h8v17h8v6h-8v7h-7v-7H3zm14 3v-9l-8 9z" fill="currentColor" fill-rule="evenodd"/>
+      <path d="M27 3h6v6h-6z" fill="currentColor"/></svg>Mocks</strong>
+    <a href="/cadastro" class="back">Testar cadastro ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <div><p class="eyebrow">4Mocks · Gerador v1</p><h1>Dados de teste</h1></div>
+      <span class="env"><i></i> Geração local</span>
+    </div>
+    <nav aria-label="Geradores">
+      <button data-tab="empresa" aria-pressed="true">Empresa</button>
+      <button data-tab="pessoa" aria-pressed="false">Pessoa</button>
+      <button data-tab="endereco" aria-pressed="false">Endereço</button>
+      <button data-tab="veiculo" aria-pressed="false">Veículo</button>
+      <button data-tab="cartao" aria-pressed="false">Cartão</button>
+      <button data-tab="uteis" aria-pressed="false">Úteis</button>
+      <button data-tab="api" aria-pressed="false">API</button>
+    </nav>
+    <div id="generator">
+      <div class="controls">
+        <label>Semente <input id="seed" type="number" inputmode="numeric" min="0" max="4294967295" value="42" required></label>
+        <label id="region">Estado <select id="uf"><option value="">Aleatório</option></select></label>
+        <label id="variant">CNPJ <select id="cnpj"><option value="numeric">Numérico</option><option value="alphanumeric">Alfanumérico</option></select></label>
+        <label id="dates">Data <select id="date"><option value="iso">AAAA-MM-DD</option><option value="br">DD/MM/AAAA</option></select></label>
+        <label id="format"><input type="checkbox" id="mask"> Máscara</label>
+        <div class="tools">
+          <button id="copy">Copiar JSON</button>
+          <button class="primary" id="generate">Gerar novo ↻</button>
+        </div>
+      </div>
+      <div id="panels"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div id="api" hidden>
+      <h2>API local</h2>
+      <p>Abra um exemplo para ver o JSON. Mude <code>seed</code> para gerar outro conjunto ou remova a semente para sortear uma.</p>
+      <div id="routes"></div>
+      <p>Use <code>mask=true</code> para aplicar máscaras, <code>date_format=br</code> para datas brasileiras e <code>cnpj_type=alphanumeric</code> para empresas com CNPJ alfanumérico.</p>
+    </div>
+    <footer>Somente para testes · Sem consultas cadastrais <span>Enter para gerar · Shift + Enter para copiar JSON</span></footer>
+    <div id="notice" role="status"></div>
+  </main>
+</body>
+</html>

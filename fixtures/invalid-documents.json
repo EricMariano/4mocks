@@ -1,0 +1,12 @@
+[
+  ["cpf", "042.716-983.69", "malformed_mask"],
+  ["cpf", "042716983-69", "malformed_mask"],
+  ["cpf", "０4271698369", "invalid_character"],
+  ["cpf", "04271698369\n", "invalid_character"],
+  ["cnpj", "05/783.946.0001-95", "malformed_mask"],
+  ["cnpj", "12.ABC.345/01DE-X5", "invalid_character"],
+  ["cnpj", "12aBC34501DE35", "invalid_character"],
+  ["cnpj", "12ABC34501DE3X0", "invalid_character"],
+  ["cnpj", "12ABC34501DE25", "invalid_checksum"],
+  ["cnpj", "11.111.111/1111-11", "repeated_digits"]
+]

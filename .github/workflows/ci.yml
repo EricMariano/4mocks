@@ -1,0 +1,54 @@
+name: 4Mocks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: node/package-lock.json
+      - run: python -m pip install -e ./python
+      - run: npm --prefix node ci
+      - run: npm --prefix node test
+      - run: python -m unittest discover -s python/tests -v
+      - run: python -m unittest discover -s tests/parity -v
+      - run: python examples/verify.py
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip wheel --no-deps -w dist ./python
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install dist/*.whl
+          PATH="$PWD/.venv/bin" .venv/bin/python -I tests/installed.py
+
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm --prefix node ci
+      - run: |
+          mkdir -p dist build/npm
+          (cd node && npm pack --pack-destination ../dist)
+          cp tests/installed.mjs build/npm/
+          cd build/npm
+          npm install --ignore-scripts --no-audit --no-fund --prefix . ../../dist/*.tgz
+          node installed.mjs

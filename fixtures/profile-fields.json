@@ -1,0 +1,79 @@
+{
+  "person": [
+    "name",
+    "cpf",
+    "rg",
+    "email",
+    "birth_date",
+    "sex",
+    "zodiac_sign",
+    "mobile",
+    "phone",
+    "mother_name",
+    "father_name",
+    "postal_code",
+    "street",
+    "number",
+    "complement",
+    "neighborhood",
+    "city",
+    "uf"
+  ],
+  "company": [
+    "company_name",
+    "cnpj",
+    "state_registration",
+    "opening_date",
+    "phone",
+    "website",
+    "email",
+    "postal_code",
+    "street",
+    "number",
+    "complement",
+    "neighborhood",
+    "city",
+    "uf"
+  ],
+  "address": [
+    "postal_code",
+    "street",
+    "number",
+    "complement",
+    "neighborhood",
+    "city",
+    "uf"
+  ],
+  "vehicle": [
+    "plate",
+    "renavam",
+    "type",
+    "year",
+    "brand",
+    "model",
+    "color",
+    "fuel",
+    "city",
+    "uf"
+  ],
+  "card": [
+    "number",
+    "brand",
+    "expiration",
+    "cvv",
+    "holder"
+  ],
+  "utils": [
+    "ipv4",
+    "ipv6",
+    "mac",
+    "browser",
+    "os",
+    "device",
+    "timezone",
+    "uuid_v1",
+    "uuid_v4",
+    "base64",
+    "plain_text"
+  ]
+}
