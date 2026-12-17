@@ -1,10 +1,14 @@
-// Copie este arquivo ao lado de node_modules no diretório de instalação do tarball.
+// Copie este arquivo e a LICENSE da raiz ao lado de node_modules na instalação do tarball.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { generateDocument, generateProfile, generateTestCases } from "4mocks";
+
+const manifest = JSON.parse(readFileSync("node_modules/4mocks/package.json", "utf8"));
+assert.equal(manifest.license, "MIT");
+assert.equal(readFileSync("node_modules/4mocks/LICENSE", "utf8"), readFileSync("LICENSE", "utf8"));
 
 const methods = {
   generate_document: [generateDocument, { type: "cpf", seed: 42 }],

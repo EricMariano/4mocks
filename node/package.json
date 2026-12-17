@@ -2,6 +2,7 @@
   "name": "4mocks",
   "version": "0.1.0",
   "description": "Dados brasileiros para testes e agentes de IA",
+  "license": "MIT",
   "type": "module",
   "engines": {"node": ">=22"},
   "exports": {

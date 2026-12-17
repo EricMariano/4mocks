@@ -1,5 +1,7 @@
 # 4Mocks para Python
 
+[Licença MIT](LICENSE)
+
 Dados sintéticos brasileiros para testes locais em Python 3.11 ou superior. Use `4mocks-mcp` como comando de um cliente MCP por stdio ou chame a biblioteca diretamente.
 
 ```python

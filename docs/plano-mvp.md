@@ -6,7 +6,7 @@
 
 **Fase 1 concluída** — O [projeto local 4Mocks](../README.md) expõe `generate_document` para CPF nos dois servidores MCP e nas duas bibliotecas. Com a semente 42, ambos retornam `77249752219` e a máscara `772.497.522-19`. A integração via `stdio` comparou 101 sementes, incluindo casos com zero inicial, e verificou a rejeição de entradas inválidas.
 
-**Estado local** — As fases 1 a 5 estão implementadas. A fase 6 inclui pacotes locais 0.1.0, testes isolados e workflow de CI. A licença aberta, o repositório remoto e a publicação continuam pendentes. Os registros públicos consultados em 17/12/2026 retornaram HTTP 404 para o nome nos dois índices. Isso não reserva o nome.
+**Estado local** — As fases 1 a 5 estão implementadas. A fase 6 inclui pacotes locais 0.1.0 com [licença MIT](../LICENSE), testes isolados e workflow de CI. O repositório remoto e a publicação continuam pendentes. Os registros públicos consultados em 17/12/2026 retornaram HTTP 404 para o nome nos dois índices. Isso não reserva o nome.
 
 **Ampliação do escopo** — A pedido do usuário, os [campos do 5Devs](https://www.5devs.com.br/) entraram em `generate_profile` e no gerador local. A [tabela de campos](../README.md#geradores) mapeia as seis categorias. CEP, RG e inscrição estadual são exemplos de formato. Os cartões usam números de sandbox. Essa entrega não inclui verificação cadastral nem processamento de pagamentos.
 
@@ -187,7 +187,7 @@ As fases 2 a 6 somam uma estimativa inicial de **9 a 11 dias úteis de trabalho*
 - [x] Instalar cada artefato em um ambiente separado com somente o runtime correspondente. Após a instalação, inicializar o cliente e exercitar as três ferramentas offline. Testar também a importação da biblioteca.
 - [x] Completar o README com instalação, configuração de cliente, exemplos das três ferramentas em ambas as linguagens, reprodução por semente e limites dos dados sintéticos.
 - [x] Preparar a versão `0.1.0` e o changelog. Revisar os arquivos do repositório e dos pacotes.
-- [ ] Definir a licença antes da distribuição pública.
+- [x] Aplicar a licença MIT e conferir o texto e os metadados nas duas distribuições instaladas.
 - [ ] Revalidar a disponibilidade de `4mocks` no npm e PyPI e do endereço do repositório GitHub escolhido. Configurar as contas de publicação e preparar a tag da versão.
 - [ ] Publicar os pacotes e a release do repositório. Em instalações limpas, confirmar os comandos documentados e uma chamada MCP com a semente 42 em cada pacote publicado.
 
@@ -200,4 +200,4 @@ As fases 2 a 6 somam uma estimativa inicial de **9 a 11 dias úteis de trabalho*
 - [x] O agente encontra o defeito intencional, reproduz o caso por versão e semente e confirma a correção sem falsos alarmes no formulário de controle.
 - [x] O README em português documenta os limites dos dados sintéticos, configuração do MCP, exemplos diretos nas duas linguagens e como reproduzir um caso.
 
-**Próxima decisão** — Escolher a licença e o repositório de publicação. A configuração de CI foi verificada localmente e ainda não foi executada pelo GitHub.
+**Próxima decisão** — Escolher o repositório de publicação e a visibilidade no GitHub. Executar o workflow de CI no repositório antes de preparar a tag da versão.

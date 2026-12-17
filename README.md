@@ -47,7 +47,21 @@ Na interface, clique em um valor para copiá-lo. **Gerar novo** sorteia a sement
 
 ## Configurar o MCP
 
-Escolha uma entrada e substitua o caminho pelo diretório absoluto do checkout. O executável instalado por ambos os pacotes se chama `4mocks-mcp`. Ao instalar os dois, mantenha caminhos explícitos no cliente.
+Os servidores Python e Node.js oferecem as mesmas três ferramentas por stdio. O cliente inicia o servidor ao conectar. A demonstração HTTP pode permanecer desligada. O executável instalado por ambos os pacotes se chama `4mocks-mcp`.
+
+### Testar em uma sessão local do Codex
+
+Com o ambiente Python pronto, execute na raiz do projeto. A opção `-c` vale só para essa sessão e preserva o arquivo de configuração global.
+
+```sh
+codex -c "mcp_servers.fourmocks.command='$PWD/.venv/bin/4mocks-mcp'"
+```
+
+Peça ao agente para usar `generate_document` do 4Mocks com `type=cpf` e `seed=42`. O resultado esperado é `772.497.522-19`.
+
+### Clientes com configuração JSON
+
+Escolha uma entrada na configuração local do cliente e substitua o caminho pelo diretório absoluto do checkout.
 
 ```json
 {
@@ -155,3 +169,7 @@ mkdir -p dist
 - A validação é local. Falhas de rede, indisponibilidade, duplicidade ou rejeição de outro campo deixam o teste inconclusivo. O protótipo HTTP serve apenas à demonstração local.
 
 Consulte o [plano](docs/plano-mvp.md), a [integração contínua](.github/workflows/ci.yml) e o [histórico de mudanças](CHANGELOG.md).
+
+## Licença
+
+O projeto e os pacotes Python e Node.js usam a [licença MIT](LICENSE).

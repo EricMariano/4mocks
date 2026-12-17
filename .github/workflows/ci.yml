@@ -48,7 +48,7 @@ jobs:
       - run: |
           mkdir -p dist build/npm
           (cd node && npm pack --pack-destination ../dist)
-          cp tests/installed.mjs build/npm/
+          cp tests/installed.mjs LICENSE build/npm/
           cd build/npm
           npm install --ignore-scripts --no-audit --no-fund --prefix . ../../dist/*.tgz
           node installed.mjs

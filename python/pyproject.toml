@@ -7,6 +7,8 @@ name = "4mocks"
 version = "0.1.0"
 description = "Dados brasileiros para testes e agentes de IA"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["mcp==1.30.0"]
 

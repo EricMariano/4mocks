@@ -1,5 +1,6 @@
 """Execute com o Python do ambiente isolado onde foi instalado o wheel."""
 import asyncio
+from importlib.metadata import distribution
 from importlib.resources import files
 import json
 from pathlib import Path
@@ -11,6 +12,11 @@ from fourmocks import generate_document, generate_profile, generate_test_cases
 
 
 async def smoke():
+    package = distribution("4mocks")
+    assert package.metadata["License-Expression"] == "MIT"
+    assert package.metadata["License-File"] == "LICENSE"
+    license_text = (Path(__file__).resolve().parents[1] / "LICENSE").read_text("utf-8")
+    assert package.read_text("licenses/LICENSE") == license_text
     binary = Path(sys.executable).with_name("4mocks-mcp")
     assert binary.is_file()
     methods = {
