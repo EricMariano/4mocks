@@ -79,6 +79,15 @@ node node/dist/server.js
 
 O último comando inicia o servidor MCP por stdio e aguarda um cliente. Instalações a partir dos pacotes prontos dispensam o build.
 
+### Prévia da página pública
+
+A [página do 4Mocks](https://ericmariano.github.io/4mocks/) permite experimentar CPF e as duas variantes de CNPJ com as sementes de 0 a 99. O [fluxo do GitHub Pages](.github/workflows/pages.yml) gera as amostras com a biblioteca Python e publica apenas os arquivos estáticos. Para conferir a página em [localhost](http://127.0.0.1:4055/), execute os comandos abaixo na raiz do projeto.
+
+```sh
+PYTHONPATH=python/src python3 website/build.py
+python3 -m http.server 4055 --bind 127.0.0.1 --directory build/pages
+```
+
 ## Geradores
 
 As seis categorias contemplam os campos da [referência 5Devs](https://www.5devs.com.br/). A implementação, os dados e a interface são locais. As chaves de saída seguem o contrato em inglês do 4Mocks. Todas as respostas incluem `seed`, `generator_version` e `synthetic: true`.

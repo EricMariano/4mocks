@@ -1,0 +1,48 @@
+name: Página do 4Mocks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "python/src/fourmocks/**"
+      - "fixtures/documents-v1.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: node --check website/app.js
+      - run: PYTHONPATH=python/src python website/build.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar página
+        id: deployment
+        uses: actions/deploy-pages@v4

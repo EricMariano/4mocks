@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f0">
+  <title>4Mocks — CPF, CNPJ e dados de teste para agentes de IA</title>
+  <meta name="description" content="Gere dados brasileiros e 18 cenários de CPF e CNPJ no seu computador. Use o MCP local ou importe a biblioteca em Python e Node.js. Código aberto, licença MIT.">
+  <meta property="og:title" content="4Mocks — Dados brasileiros para seus testes">
+  <meta property="og:description" content="Um MCP local para testar cadastros com CPF, CNPJ e perfis reproduzíveis de todas as capitais.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ericmariano.github.io/4mocks/">
+  <meta property="og:image" content="https://opengraph.githubassets.com/v0.1.0/EricMariano/4mocks">
+  <link rel="canonical" href="https://ericmariano.github.io/4mocks/">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="4Mocks"><img src="./mark.svg" alt="4" width="38" height="38">Mocks</a>
+    <nav aria-label="Principal">
+      <a href="#instalar">Instalação</a><a href="#exemplos">Exemplos</a>
+      <a class="docs" href="https://github.com/EricMariano/4mocks#readme">Documentação ↗</a>
+    </nav>
+    <a class="repo" href="https://github.com/EricMariano/4mocks">GitHub ↗</a>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <section class="intro">
+        <a class="tag" href="https://github.com/EricMariano/4mocks/releases/tag/v0.1.0"><i></i> 4Mocks v0.1.0 <span>/</span> MIT</a>
+        <h1>Dados brasileiros<br>para seus <em>testes.</em></h1>
+        <p>Gere CPF, CNPJ e perfis das 27 capitais. Use a mesma semente para repetir um caso no seu agente, em Python ou em Node.js.</p>
+        <div class="actions"><a class="primary" href="#instalar">Instalar o MCP <span>↓</span></a><a class="more" href="#exemplos">Ver exemplos →</a></div>
+      </section>
+      <section class="demo" aria-label="Exemplos interativos">
+        <div class="terminal">
+          <div class="bar"><span><b>›_</b> generate_document</span><span class="pill">JSON</span></div>
+          <div class="switch" role="group" aria-label="Tipo de documento">
+            <button data-kind="cpf" aria-pressed="true">CPF</button>
+            <button data-kind="cnpj_numeric" aria-pressed="false">CNPJ</button>
+            <button data-kind="cnpj_alphanumeric" aria-pressed="false">CNPJ alfanumérico</button>
+          </div>
+          <pre id="output" aria-live="polite">Carregando amostras…</pre>
+          <div class="toolbar">
+            <button id="next" disabled><span aria-hidden="true">↻</span> Trocar semente</button>
+            <button id="json" disabled>Copiar JSON</button>
+          </div>
+        </div>
+        <div class="caption">Amostras reais do gerador · Dados sintéticos</div>
+      </section>
+    </div>
+    <div class="band">
+      <section class="wrap install" id="instalar">
+        <div>
+          <p class="label">01 / Instalação</p>
+          <h2>Rode localmente.</h2>
+          <p>Escolha um ambiente. O primeiro uso baixa o pacote do GitHub Releases e suas dependências. A geração acontece no seu computador.</p>
+          <a href="https://github.com/EricMariano/4mocks#instalar-como-biblioteca">Prefere importar a biblioteca? ↗</a>
+        </div>
+        <div class="installer">
+          <div class="switch" role="group" aria-label="Ambiente">
+            <button data-runtime="node" aria-pressed="true">Node.js</button>
+            <button data-runtime="python" aria-pressed="false">Python</button>
+          </div>
+          <div class="instructions">
+            <label for="client">Como você quer usar?</label>
+            <select id="client">
+              <option value="terminal">Comando do servidor</option>
+              <option value="json">Cliente MCP (JSON)</option>
+              <option value="codex">Codex CLI nesta sessão</option>
+            </select>
+            <pre id="command"></pre>
+            <button id="copy-command" class="primary">Copiar comando</button>
+            <p id="requirements"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="wrap examples" id="exemplos">
+      <p class="label">02 / Exemplos para agentes</p>
+      <h2>Do cadastro ao teste.</h2>
+      <p>Com o 4Mocks conectado, copie um pedido e cole no seu agente.</p>
+      <article>
+        <div><code>generate_document</code><h3>Dois tipos de CNPJ</h3></div>
+        <p>Use o 4Mocks com a semente 42 para gerar um CNPJ numérico e outro alfanumérico. Mostre cada um com e sem máscara.</p>
+        <button>Copiar pedido</button>
+      </article>
+      <article>
+        <div><code>generate_profile</code><h3>Pessoa de Maceió</h3></div>
+        <p>Gere um perfil de pessoa com o 4Mocks em Maceió, semente 42. Confira se a UF é AL e o DDD é 82. Mostre o JSON para um teste local.</p>
+        <button>Copiar pedido</button>
+      </article>
+      <article>
+        <div><code>generate_test_cases</code><h3>CPF obrigatório</h3></div>
+        <p>Use o 4Mocks para gerar os oito casos de CPF obrigatório em AL com a semente 42. Compare os valores e os resultados esperados de cpf.raw e cpf.bad_checksum.</p>
+        <button>Copiar pedido</button>
+      </article>
+      <aside>Use os dados em ambientes de teste. Números sintéticos podem coincidir com cadastros reais. Desative o envio de mensagens, entregas e cobranças.</aside>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#"><img src="./mark.svg" alt="4" width="28" height="28">Mocks</a>
+    <a href="https://github.com/EricMariano/4mocks/blob/main/LICENSE">Licença MIT</a>
+    <a href="https://github.com/EricMariano/4mocks/issues">Relatar um problema ↗</a>
+  </footer>
+  <div role="status" id="status"></div>
+</body>
+</html>

@@ -189,7 +189,8 @@ As fases 2 a 6 somam uma estimativa inicial de **9 a 11 dias úteis de trabalho*
 - [x] Preparar a versão `0.1.0` e o changelog. Revisar os arquivos do repositório e dos pacotes.
 - [x] Aplicar a licença MIT e conferir o texto e os metadados nas duas distribuições instaladas.
 - [x] Criar o repositório GitHub e executar os testes no GitHub Actions.
-- [ ] Publicar os pacotes com a tag da versão no GitHub Releases. Em instalações limpas, confirmar os comandos documentados e uma chamada MCP com a semente 42 em cada pacote publicado.
+- [x] Publicar os pacotes da [versão 0.1.0 no GitHub Releases](https://github.com/EricMariano/4mocks/releases/tag/v0.1.0). Em instalações limpas, testar as três ferramentas MCP com a semente 42 usando `npx` e `uvx`.
+- [x] Preparar a [página pública do 4Mocks](https://ericmariano.github.io/4mocks/) com demonstração interativa, configuração do MCP e exemplos para agentes. Automatizar a publicação no GitHub Pages.
 - [ ] Revalidar o nome `4mocks` no npm e PyPI, configurar as contas e publicar nos dois índices.
 
 ## 6. Critérios para liberar a versão 0.1
