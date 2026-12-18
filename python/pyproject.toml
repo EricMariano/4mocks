@@ -11,6 +11,12 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["mcp==1.30.0"]
+keywords = ["mcp", "cpf", "cnpj", "brasil", "testing", "synthetic-data"]
+
+[project.urls]
+Homepage = "https://ericmariano.github.io/4mocks/"
+Repository = "https://github.com/EricMariano/4mocks"
+Issues = "https://github.com/EricMariano/4mocks/issues"
 
 [project.scripts]
 4mocks-mcp = "fourmocks.server:main"

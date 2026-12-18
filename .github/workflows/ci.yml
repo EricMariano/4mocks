@@ -36,6 +36,13 @@ jobs:
           python -m venv .venv
           .venv/bin/python -m pip install dist/*.whl
           PATH="$PWD/.venv/bin" .venv/bin/python -I tests/installed.py
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: python-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
 
   npm:
     runs-on: ubuntu-latest
@@ -52,3 +59,10 @@ jobs:
           cd build/npm
           npm install --ignore-scripts --no-audit --no-fund --prefix . ../../dist/*.tgz
           node installed.mjs
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: node-tarball
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 7

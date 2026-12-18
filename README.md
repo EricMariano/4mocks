@@ -1,8 +1,61 @@
-# 4Mocks 0.1.0
+# 4Mocks
+
+[![CI](https://github.com/EricMariano/4mocks/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/EricMariano/4mocks/actions/workflows/ci.yml) · [Exemplos interativos](https://ericmariano.github.io/4mocks/) · [Versão 0.1.0](https://github.com/EricMariano/4mocks/releases/tag/v0.1.0) · [MIT](LICENSE)
 
 Gere dados brasileiros e casos de teste reproduzíveis em Python, Node.js ou em um cliente MCP. Os dois pacotes funcionam separadamente. Nenhum deles consulta cadastros, envia mensagens ou coleta telemetria.
 
-## Começar
+## Usar o MCP em um comando
+
+Escolha um dos comandos na configuração do seu cliente MCP. O primeiro uso baixa a versão 0.1.0 do GitHub Releases e as dependências. Os dois servidores se comunicam por stdio e aguardam um cliente no terminal. Não é necessário clonar o repositório, criar conta ou hospedar um serviço.
+
+**Node.js 22+ com npx**
+
+```sh
+npx --yes https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0.tgz
+```
+
+**Python 3.11+ com [uvx](https://docs.astral.sh/uv/getting-started/installation/)**
+
+```sh
+uvx --from https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0-py3-none-any.whl 4mocks-mcp
+```
+
+### Clientes MCP com configuração JSON
+
+Use a entrada abaixo em clientes que aceitam `mcpServers`. Para Python, troque `command` por `uvx` e `args` por `["--from", "https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0-py3-none-any.whl", "4mocks-mcp"]`.
+
+```json
+{
+  "mcpServers": {
+    "fourmocks": {
+      "command": "npx",
+      "args": ["--yes", "https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0.tgz"]
+    }
+  }
+}
+```
+
+### Testar com um agente
+
+> Use o 4Mocks para gerar uma pessoa de Maceió com a semente 42. Depois gere os oito casos de CPF em AL com a mesma semente. Mostre a única diferença entre `cpf.raw` e `cpf.bad_checksum`.
+
+O CPF passa de `77249752219` para `77249752210`. Só o último dígito muda. O segundo caso deve ser rejeitado com `invalid_checksum`.
+
+## Instalar como biblioteca
+
+Para executar sem rede após a instalação, use o executável do pacote instalado. Escolha o comando correspondente ao seu projeto.
+
+```sh
+npm install https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0.tgz
+```
+
+```sh
+python -m pip install https://github.com/EricMariano/4mocks/releases/download/v0.1.0/4mocks-0.1.0-py3-none-any.whl
+```
+
+O executável fica em `node_modules/.bin/4mocks-mcp` ou em `bin/4mocks-mcp` no ambiente virtual Python. Para verificar os downloads, consulte `SHA256SUMS` nos [arquivos da versão](https://github.com/EricMariano/4mocks/releases/tag/v0.1.0).
+
+## Desenvolver e abrir o laboratório
 
 Na raiz do projeto, escolha o ambiente que vai usar. A comparação entre implementações e o roteiro automatizado usam os dois.
 
@@ -24,7 +77,7 @@ npm --prefix node run build
 node node/dist/server.js
 ```
 
-O último comando inicia o servidor MCP por stdio e aguarda um cliente. Uma instalação do tarball dispensa o build. As distribuições disponíveis neste checkout são locais. Para instalar um artefato pronto em outro projeto, execute `python -m pip install /caminho/para/4mocks/dist/4mocks-0.1.0-py3-none-any.whl` ou `npm install /caminho/para/4mocks/dist/4mocks-0.1.0.tgz`.
+O último comando inicia o servidor MCP por stdio e aguarda um cliente. Instalações a partir dos pacotes prontos dispensam o build.
 
 ## Geradores
 
@@ -45,7 +98,7 @@ Os perfis usam `mask=false` e `date_format="iso"` por padrão. Use `mask=true` p
 
 Na interface, clique em um valor para copiá-lo. **Gerar novo** sorteia a semente e **Copiar JSON** inclui os metadados de reprodução. A aba Úteis também codifica e decodifica texto UTF-8 no navegador. A aba API contém exemplos GET das rotas locais `/api/empresa`, `/api/pessoa`, `/api/endereco`, `/api/veiculo`, `/api/cartao` e `/api/uteis`. [Experimente um CNPJ alfanumérico em Maceió](http://127.0.0.1:4040/api/empresa?uf=AL&seed=42&mask=true&cnpj_type=alphanumeric). A API de demonstração usa o mesmo JSON da biblioteca e só escuta em 127.0.0.1.
 
-## Configurar o MCP
+## Configurar o MCP a partir do código local
 
 Os servidores Python e Node.js oferecem as mesmas três ferramentas por stdio. O cliente inicia o servidor ao conectar. A demonstração HTTP pode permanecer desligada. O executável instalado por ambos os pacotes se chama `4mocks-mcp`.
 

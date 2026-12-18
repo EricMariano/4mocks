@@ -1,6 +1,8 @@
 # Histórico
 
-## 0.1.0 · Preparação local
+## 0.1.0
+
+- Os servidores MCP podem ser executados diretamente com `npx` ou `uvx` usando os pacotes do GitHub Releases.
 
 - Adotada a licença MIT no repositório e nos pacotes Python e Node.js.
 - Mantido o CPF da fase 1 e adicionados CNPJ numérico e alfanumérico.

@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Dados brasileiros para testes e agentes de IA",
   "license": "MIT",
+  "homepage": "https://ericmariano.github.io/4mocks/",
+  "repository": {"type": "git", "url": "git+https://github.com/EricMariano/4mocks.git", "directory": "node"},
+  "bugs": {"url": "https://github.com/EricMariano/4mocks/issues"},
+  "keywords": ["mcp", "cpf", "cnpj", "brasil", "testing", "synthetic-data"],
   "type": "module",
   "engines": {"node": ">=22"},
   "exports": {
