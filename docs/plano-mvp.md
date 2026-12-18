@@ -8,7 +8,7 @@
 
 **Distribuição** — O [repositório público](https://github.com/EricMariano/4mocks) inclui os dois pacotes, a [licença MIT](../LICENSE) e os [testes no GitHub Actions](https://github.com/EricMariano/4mocks/actions/workflows/ci.yml). Os comandos de instalação usam URLs versionadas do GitHub Releases. A publicação nos índices npm e PyPI é uma etapa independente.
 
-**Ampliação do escopo** — A pedido do usuário, os [campos do 5Devs](https://www.5devs.com.br/) entraram em `generate_profile` e no gerador local. A [tabela de campos](../README.md#geradores) mapeia as seis categorias. CEP, RG e inscrição estadual são exemplos de formato. Os cartões usam números de sandbox. Essa entrega não inclui verificação cadastral nem processamento de pagamentos.
+**Ampliação do escopo** — A pedido do usuário, os [campos do 5Devs](https://www.5devs.com.br/) entraram em `generate_profile` e no gerador local. A [tabela de campos](referencia.md#geradores) mapeia as seis categorias. CEP, RG e inscrição estadual são exemplos de formato. Os cartões usam números de sandbox. Essa entrega não inclui verificação cadastral nem processamento de pagamentos.
 
 **Primeira demonstração** — Um agente recebe o pedido abaixo em um ambiente de teste isolado.
 
